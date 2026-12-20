@@ -138,6 +138,44 @@
 
   footer{text-align:center; color:#8a96b0; font-size:11.5px; line-height:1.9; margin-top:20px;}
   footer b{font-weight:600; color:#5d6b8a;}
+
+  /* 手动执行按钮 */
+  .top-actions{display:flex; align-items:center;}
+  .top-actions .icon-btn + .icon-btn{margin-left:8px;}
+  .run-btn{
+    display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+    margin-top:14px; padding:11px 12px; border-radius:14px; border:1px solid #d5e0ff;
+    background:#f2f6ff; color:var(--blue); font-size:13.5px; font-weight:650; font-family:inherit;
+    cursor:pointer; transition:transform .12s ease, background .2s; -webkit-appearance:none;
+  }
+  .run-btn:active{transform:scale(.98)}
+  .run-btn:disabled{opacity:.8; cursor:default}
+  .run-btn.running{background:#e8f0ff; color:#3d63d9;}
+  .run-btn.done{background:var(--green-bg); border-color:#bfe9d6; color:var(--green);}
+  .run-btn.fail{background:var(--red-bg); border-color:#f5c9c9; color:var(--red);}
+  .run-btn svg{width:14px; height:14px; flex:none;}
+
+  /* 弹窗 */
+  .modal{position:fixed; inset:0; z-index:50; background:rgba(16,24,48,.46); display:flex; align-items:flex-end; justify-content:center;}
+  .modal-card{width:100%; max-width:480px; max-height:88vh; overflow:auto; background:#fff; border-radius:24px 24px 0 0; padding:22px 20px calc(22px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(16,24,48,.2);}
+  .modal-card h3{margin:0 0 8px; font-size:17px;}
+  .modal-card p{margin:0 0 10px; font-size:12.5px; color:#4a5775; line-height:1.65;}
+  .modal-card ol{margin:0 0 12px; padding-left:18px; font-size:12.5px; color:#33415f; line-height:1.85;}
+  .modal-card ol b{color:var(--ink);}
+  .modal-card a{color:var(--blue); word-break:break-all;}
+  .modal-card input{width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #d9e2f5; font-size:14px; font-family:inherit; outline:none; background:#f8faff; color:var(--ink); margin:2px 0 12px;}
+  .modal-card input:focus{border-color:var(--blue); background:#fff;}
+  .modal-actions{display:flex; gap:10px;}
+  .modal-actions button{flex:1; padding:12px 10px; border-radius:13px; font-size:14px; font-weight:650; font-family:inherit; cursor:pointer; border:none; -webkit-appearance:none;}
+  .btn-ghost{background:#eef1f8; color:#42527a;}
+  .btn-primary{background:linear-gradient(135deg,#2f5cf0,#4f86ff); color:#fff;}
+  .btn-danger-link{display:block; width:100%; margin-top:12px; background:none; border:none; color:#d94848; font-size:12.5px; font-family:inherit; text-decoration:underline; cursor:pointer; padding:4px;}
+  .modal-err{color:var(--red); font-size:12.5px; margin:-6px 0 10px; line-height:1.5;}
+
+  /* toast */
+  .toast{position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:60; background:rgba(22,33,60,.92); color:#fff; padding:10px 16px; border-radius:999px; font-size:13px; max-width:86vw; text-align:center; line-height:1.45; box-shadow:0 8px 24px rgba(0,0,0,.22); transition:opacity .25s; opacity:0; pointer-events:none;}
+  .toast.show{opacity:1;}
+  .toast.err{background:rgba(190,50,50,.95);}
   .hidden{display:none !important;}
 </style>
 </head>
@@ -151,9 +189,14 @@
         <p id="topDate">正在读取…</p>
       </div>
     </div>
-    <button class="icon-btn" id="refreshBtn" aria-label="立即刷新" title="立即刷新">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
-    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="settingsBtn" aria-label="手动执行设置" title="手动执行令牌设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+      </button>
+      <button class="icon-btn" id="refreshBtn" aria-label="立即刷新" title="立即刷新">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+      </button>
+    </div>
   </header>
 
   <section class="hero">
@@ -188,6 +231,9 @@
       <div class="kv"><span>连续签到</span><b id="checkinStreak">—</b></div>
       <div class="kv"><span>数据更新时间</span><b id="checkinTime">—</b></div>
     </div>
+    <button class="run-btn" id="runCheckin" data-wf="checkin.yml" data-label="手动执行签到">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>手动执行签到</span>
+    </button>
   </section>
 
   <section class="card task" id="travelCard">
@@ -216,6 +262,9 @@
       <div class="kv"><span>今日目的地</span><b id="travelLocation">—</b></div>
       <div class="kv"><span>数据更新时间</span><b id="travelTime">—</b></div>
     </div>
+    <button class="run-btn" id="runTravel" data-wf="travel.yml" data-label="手动执行猫猫旅行">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>手动执行猫猫旅行</span>
+    </button>
   </section>
 
   <div class="section-title">最近 7 天 <small>每日领取记录</small></div>
@@ -231,6 +280,28 @@
     <p>最后同步 <b id="updatedAt">—</b> · <span id="countdown">60</span> 秒后自动刷新</p>
   </footer>
 </main>
+
+<div class="modal hidden" id="tokenModal" role="dialog" aria-modal="true" aria-label="手动执行设置">
+  <div class="modal-card">
+    <h3>开启「手动执行」</h3>
+    <p>页面是公开的，所以不能把 GitHub 令牌写进页面。只需一次性生成一个<b>只能触发签到仓库的细粒度令牌</b>，它只保存在你手机浏览器本地，不会上传。</p>
+    <ol>
+      <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+      <li>Token name 随便填（如 wb-dash）；Expiration 选 90 天或自定义</li>
+      <li>Repository access 选 <b>Only select repositories</b> → 只勾 <b>lu9810/workbuddy-checkin</b></li>
+      <li>Permissions → Repository permissions → <b>Actions</b> 设为 <b>Read and write</b>（Metadata 会自动勾 Read）</li>
+      <li>点 Generate token，复制 <b>github_pat_</b> 开头的令牌，粘贴到下面</li>
+    </ol>
+    <input type="password" id="tokenInput" placeholder="粘贴 github_pat_… 令牌" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="modal-err hidden" id="tokenErr"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="tokenCancel">取消</button>
+      <button class="btn-primary" id="tokenSave">保存</button>
+    </div>
+    <button class="btn-danger-link hidden" id="tokenClear">清除本机保存的令牌</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 (function(){
@@ -481,6 +552,134 @@
     if(countdown <= 0){ countdown = REFRESH_SEC; load(false); }
     $('countdown').textContent = countdown;
   }, 1000);
+
+  // ───────── 手动执行（GitHub workflow_dispatch）─────────
+  var TOKEN_KEY = 'wb_dash_gh_pat';
+  var WF_REPO = 'lu9810/workbuddy-checkin';
+  var pendingRun = null;
+  var toastTimer = null;
+
+  function getToken(){ try{ return localStorage.getItem(TOKEN_KEY) || ''; }catch(e){ return ''; } }
+  function setToken(v){ try{ if(v){ localStorage.setItem(TOKEN_KEY, v); } else { localStorage.removeItem(TOKEN_KEY); } }catch(e){} }
+  function showToast(msg, isErr){
+    var el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.className = 'toast'; }, 3800);
+  }
+  function openTokenModal(errMsg){
+    $('tokenInput').value = '';
+    var e = $('tokenErr');
+    if(errMsg){ e.textContent = errMsg; e.classList.remove('hidden'); } else { e.classList.add('hidden'); }
+    if(getToken()) $('tokenClear').classList.remove('hidden'); else $('tokenClear').classList.add('hidden');
+    $('tokenSave').textContent = pendingRun ? '保存并执行' : '保存';
+    $('tokenModal').classList.remove('hidden');
+  }
+  function closeTokenModal(){ $('tokenModal').classList.add('hidden'); }
+
+  function btnLabel(btn){ return btn.getAttribute('data-label') || '手动执行'; }
+  function setBtn(btn, cls, text, disabled){
+    btn.classList.remove('running','done','fail');
+    if(cls) btn.classList.add(cls);
+    btn.disabled = !!disabled;
+    var span = btn.querySelector('span');
+    if(span){ span.textContent = text; } else { btn.textContent = text; }
+  }
+
+  function dispatchWorkflow(wf, token){
+    return fetch('https://api.github.com/repos/' + WF_REPO + '/actions/workflows/' + encodeURIComponent(wf) + '/dispatches', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ ref: 'main' })
+    }).then(function(r){
+      if(r.status === 204){ return { ok: true, status: 204 }; }
+      return { ok: false, status: r.status };
+    }, function(){ return { ok: false, status: 0 }; });
+  }
+
+  function waitForFresh(oldUpdated, maxMs){
+    return new Promise(function(resolve){
+      var deadline = Date.now() + maxMs;
+      (function loop(){
+        fetch('status.json?_=' + Date.now(), {cache:'no-store'})
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){
+            if(j && j.updated_at && j.updated_at !== oldUpdated){ render(j); resolve(true); return; }
+            if(Date.now() >= deadline){ resolve(false); return; }
+            setTimeout(loop, 4000);
+          })
+          .catch(function(){
+            if(Date.now() >= deadline){ resolve(false); return; }
+            setTimeout(loop, 4000);
+          });
+      })();
+    });
+  }
+
+  function runWorkflow(btn, wf){
+    var token = getToken();
+    if(!token){ pendingRun = { btn: btn, wf: wf }; openTokenModal(); return; }
+    if(btn.disabled) return;
+    var oldUpdated = state ? state.updated_at : '';
+    var label = btnLabel(btn);
+    setBtn(btn, 'running', '已发送，等待 GitHub 执行…', true);
+    dispatchWorkflow(wf, token).then(function(res){
+      if(!res.ok){
+        if(res.status === 401 || res.status === 403 || res.status === 404){
+          if(res.status === 401 || res.status === 404){ setToken(''); }
+          pendingRun = { btn: btn, wf: wf };
+          setBtn(btn, '', label, false);
+          openTokenModal('令牌无效或权限不足（HTTP ' + res.status + '）。请重新粘贴：仓库要选 lu9810/workbuddy-checkin，Actions 权限设为 Read and write。');
+        } else if(res.status === 0){
+          setBtn(btn, 'fail', '网络请求失败，点此重试', false);
+          showToast('请求没发出去，请检查网络后重试', true);
+        } else {
+          setBtn(btn, 'fail', '发送失败（HTTP ' + res.status + '），点此重试', false);
+          showToast('GitHub 返回 HTTP ' + res.status, true);
+        }
+        return;
+      }
+      showToast('指令已发送，正在等待 GitHub 执行…');
+      setBtn(btn, 'running', 'GitHub 正在执行，请稍候…', true);
+      return waitForFresh(oldUpdated, 150000).then(function(fresh){
+        if(fresh){
+          setBtn(btn, 'done', '✓ 已执行，数据已更新', true);
+          showToast('执行完成，数据已更新');
+          setTimeout(function(){ setBtn(btn, '', label, false); }, 5000);
+        } else {
+          setBtn(btn, 'fail', '已发送但 2 分钟未更新，点此重试', false);
+          showToast('指令已发送，但还没等到数据更新，稍后刷新看看', true);
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll('.run-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ runWorkflow(btn, btn.getAttribute('data-wf')); });
+  });
+  $('settingsBtn').addEventListener('click', function(){ pendingRun = null; openTokenModal(); });
+  $('tokenCancel').addEventListener('click', function(){ pendingRun = null; closeTokenModal(); });
+  $('tokenModal').addEventListener('click', function(ev){ if(ev.target === $('tokenModal')){ pendingRun = null; closeTokenModal(); } });
+  $('tokenSave').addEventListener('click', function(){
+    var v = ($('tokenInput').value || '').trim();
+    if(!v){ $('tokenErr').textContent = '请先粘贴令牌'; $('tokenErr').classList.remove('hidden'); return; }
+    setToken(v);
+    closeTokenModal();
+    showToast('令牌已保存在本机');
+    if(pendingRun){ var p = pendingRun; pendingRun = null; runWorkflow(p.btn, p.wf); }
+  });
+  $('tokenClear').addEventListener('click', function(){
+    setToken('');
+    pendingRun = null;
+    closeTokenModal();
+    showToast('已清除本机令牌');
+  });
 
   load(false);
 })();
