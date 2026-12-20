@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "updated_at": "2026-12-20T22:59:33+08:00",
+  "updated_by": "travel",
+  "date": "2026-12-20",
+  "balance": 100,
+  "balance_updated_at": "2026-12-20T22:59:33+08:00",
+  "checkin": {
+    "date": "2026-12-20",
+    "done": true,
+    "credit": 100,
+    "streak_days": 1,
+    "next_streak_day": 0,
+    "updated_at": "2026-12-20T22:59:33+08:00"
+  },
+  "travel": {
+    "date": "2026-12-20",
+    "state": "idle",
+    "daily_limit_reached": true,
+    "done": true,
+    "claimed_credit": 0,
+    "location": "",
+    "arrive_at": 0,
+    "reward_credit": 0,
+    "duration_hours": 0,
+    "updated_at": "2026-12-20T22:59:33+08:00"
+  },
+  "history": [
+    {
+      "date": "2026-12-20",
+      "checkin": true,
+      "checkin_credit": 100,
+      "travel_done": true,
+      "travel_credit": 0,
+      "balance": 100
+    }
+  ],
+  "sync_errors": []
+}
