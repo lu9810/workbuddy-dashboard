@@ -285,6 +285,11 @@
     if(n === null || n === undefined || isNaN(n)) return '—';
     return Number(n).toLocaleString('zh-CN');
   }
+  function todayBJ(){
+    try{
+      return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    }catch(e){ return ''; }
+  }
 
   function animateBalance(target){
     var el = $('balance');
@@ -395,17 +400,19 @@
     // 底部
     $('updatedAt').textContent = fmtHM(s.updated_at);
 
-    // 同步异常提示
+    // 同步异常 / 数据过期提示
     var banner = $('banner');
-    if(errs.length){
-      var msgs = [];
-      if(errs.indexOf('checkin_status_unavailable') >= 0) msgs.push('签到状态');
-      if(errs.indexOf('travel_status_unavailable') >= 0) msgs.push('猫猫旅行状态');
-      banner.textContent = '提示：本次未能读取' + msgs.join('、') + '，页面显示的是上一次同步的数据，稍后会自动重试。';
-      banner.classList.remove('hidden');
-    } else {
-      banner.classList.add('hidden');
+    var msgs = [];
+    if(errs.indexOf('checkin_status_unavailable') >= 0) msgs.push('签到状态');
+    if(errs.indexOf('travel_status_unavailable') >= 0) msgs.push('猫猫旅行状态');
+    var bannerText = '';
+    if(msgs.length){
+      bannerText = '提示：本次未能读取' + msgs.join('、') + '，页面显示的是上一次同步的数据，稍后会自动重试。';
+    } else if(todayBJ() && s.date && s.date !== todayBJ()){
+      bannerText = '今天（' + todayBJ().slice(5) + '）的数据还没更新：最新同步停留在 ' + s.date.slice(5) + ' ' + fmtHM(s.updated_at) + '，GitHub 定时任务可能延迟，页面会自动重试。';
     }
+    if(bannerText){ banner.textContent = bannerText; banner.classList.remove('hidden'); }
+    else { banner.classList.add('hidden'); }
   }
 
   function renderHistory(list, today){
@@ -448,7 +455,6 @@
       })
       .then(function(j){
         render(j);
-        if(j && (j.sync_errors || []).length === 0) setBanner('');
       })
       .catch(function(){
         setBanner(state
