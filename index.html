@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f5cf0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WB积分总览">
+<title>WorkBuddy 积分总览</title>
+<style>
+  :root{
+    --bg:#eef1f8; --card:#ffffff; --ink:#16213c; --sub:#73809c; --line:#e8ecf5;
+    --blue:#2f5cf0; --blue2:#5b8dff; --green:#0da36a; --green-bg:#e5f8ef;
+    --blue-bg:#e8f0ff; --orange:#e5811f; --orange-bg:#fff1df; --gray-bg:#eef1f7; --gray:#7d89a3;
+    --red:#d94848; --red-bg:#fdeaea;
+    --shadow:0 10px 30px rgba(22,33,60,.08), 0 2px 6px rgba(22,33,60,.04);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 85% -10%, #dfe8ff 0%, rgba(223,232,255,0) 60%),
+      radial-gradient(900px 500px at -10% 10%, #e7f0ff 0%, rgba(231,240,255,0) 55%),
+      var(--bg);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:480px; margin:0 auto; padding:18px 16px 36px;}
+
+  /* 顶部 */
+  .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding:0 2px;}
+  .brand{display:flex; align-items:center; gap:11px;}
+  .logo{
+    width:40px; height:40px; border-radius:13px; display:grid; place-items:center;
+    background:linear-gradient(140deg,#2f5cf0,#5b8dff); color:#fff; font-weight:800; font-size:20px;
+    box-shadow:0 6px 14px rgba(47,92,240,.28);
+  }
+  .brand h1{font-size:17px; margin:0; letter-spacing:.2px;}
+  .brand p{margin:2px 0 0; font-size:12px; color:var(--sub);}
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    display:grid; place-items:center; cursor:pointer; box-shadow:0 3px 10px rgba(22,33,60,.05);
+    transition:transform .15s ease;
+  }
+  .icon-btn:active{transform:scale(.93)}
+  .icon-btn svg{width:18px; height:18px}
+  .icon-btn.spin svg{animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* 主卡 */
+  .hero{
+    position:relative; overflow:hidden; border-radius:26px; padding:22px 22px 20px; color:#fff;
+    background:linear-gradient(135deg,#2a4fe6 0%, #2f5cf0 45%, #4f86ff 100%);
+    box-shadow:0 18px 36px rgba(47,92,240,.30), 0 4px 10px rgba(47,92,240,.18);
+    margin-bottom:22px;
+  }
+  .hero-glow{position:absolute; width:260px; height:260px; right:-90px; top:-120px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 68%); pointer-events:none;}
+  .hero-glow.b{width:180px; height:180px; right:auto; left:-60px; top:auto; bottom:-90px; opacity:.6;}
+  .hero-top{display:flex; align-items:center; justify-content:space-between; position:relative;}
+  .hero-label{font-size:13.5px; letter-spacing:1px; opacity:.88;}
+  .live{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:4px 10px; border-radius:999px;
+    background:rgba(255,255,255,.16); backdrop-filter:blur(4px);}
+  .live i{width:6px; height:6px; border-radius:50%; background:#7dffb8; box-shadow:0 0 0 0 rgba(125,255,184,.8); animation:ping 1.8s infinite;}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(125,255,184,.7)} 70%{box-shadow:0 0 0 7px rgba(125,255,184,0)} 100%{box-shadow:0 0 0 0 rgba(125,255,184,0)}}
+  .balance{position:relative; display:flex; align-items:baseline; gap:8px; margin:10px 0 14px;}
+  .balance .num{font-size:58px; font-weight:800; letter-spacing:-1.5px; line-height:1.05; font-variant-numeric:tabular-nums; text-shadow:0 4px 16px rgba(10,25,90,.18);}
+  .balance .unit{font-size:16px; opacity:.9;}
+  .hero-row{position:relative; display:flex; align-items:stretch; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.18);
+    border-radius:18px; padding:12px 6px; backdrop-filter:blur(6px);}
+  .hero-stat{flex:1; text-align:center;}
+  .hero-stat b{display:block; font-size:21px; font-weight:750; font-variant-numeric:tabular-nums;}
+  .hero-stat span{font-size:11.5px; opacity:.82;}
+  .hero-divider{width:1px; background:rgba(255,255,255,.22); margin:4px 0;}
+
+  /* 区块标题 */
+  .section-title{display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:650; margin:0 4px 10px; color:#33415f;}
+  .section-title small{font-size:12px; font-weight:500; color:var(--sub);}
+
+  /* 任务卡 */
+  .card{background:var(--card); border-radius:22px; box-shadow:var(--shadow); padding:18px; margin-bottom:14px; border:1px solid rgba(255,255,255,.7);}
+  .task-head{display:flex; align-items:center; gap:12px;}
+  .task-icon{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; flex:none;}
+  .task-icon svg{width:24px; height:24px;}
+  .task-icon.amber{background:linear-gradient(140deg,#ffe9c2,#ffd48a); color:#b96a05;}
+  .task-icon.violet{background:linear-gradient(140deg,#e3e6ff,#c9d2ff); color:#3d55d9;}
+  .task-title{flex:1; min-width:0;}
+  .task-title h2{font-size:16.5px; margin:0;}
+  .task-title p{margin:3px 0 0; font-size:12px; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pill{flex:none; font-size:12px; font-weight:650; padding:6px 11px; border-radius:999px; white-space:nowrap;}
+  .pill.ok{color:var(--green); background:var(--green-bg);}
+  .pill.info{color:var(--blue); background:var(--blue-bg);}
+  .pill.warn{color:var(--orange); background:var(--orange-bg);}
+  .pill.idle{color:var(--gray); background:var(--gray-bg);}
+  .pill.err{color:var(--red); background:var(--red-bg);}
+
+  .steps{display:flex; align-items:center; margin:16px 2px 8px;}
+  .step{display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11.5px; color:#9aa4ba; flex:none; width:56px;}
+  .step i{width:14px; height:14px; border-radius:50%; background:#e3e8f2; border:2px solid #e3e8f2; transition:all .3s;}
+  .step.done{color:var(--ink);}
+  .step.done i{background:var(--green); border-color:var(--green);}
+  .step.active{color:var(--blue); font-weight:650;}
+  .step.active i{background:#fff; border-color:var(--blue); box-shadow:0 0 0 4px rgba(47,92,240,.16); animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(47,92,240,.14)}50%{box-shadow:0 0 0 7px rgba(47,92,240,.08)}}
+  .step-line{flex:1; height:2px; border-radius:2px; background:#e3e8f2; margin:0 -12px 21px; transition:background .3s;}
+  .step-line.done{background:linear-gradient(90deg,var(--green),#5fd3a5);}
+
+  .task-note{margin:4px 2px 12px; font-size:12.5px; color:#42527a; background:#f4f7ff; border-radius:12px; padding:9px 12px; line-height:1.5;}
+  .task-note.warn{background:var(--orange-bg); color:#9a5a12;}
+  .task-note.ok{background:var(--green-bg); color:#0a7a50;}
+
+  .task-body{border-top:1px dashed var(--line); padding-top:4px;}
+  .kv{display:flex; justify-content:space-between; align-items:center; padding:8px 2px; font-size:13px;}
+  .kv span{color:var(--sub);}
+  .kv b{font-weight:650; font-size:13.5px; font-variant-numeric:tabular-nums;}
+
+  /* 历史 */
+  .history{padding:10px 16px 8px;}
+  .hrow{display:grid; grid-template-columns:1.25fr 1fr 1.25fr 1fr; align-items:center; padding:10px 2px; font-size:13px;}
+  .hrow.head{font-size:11.5px; color:var(--sub); border-bottom:1px solid var(--line); padding-bottom:8px;}
+  .hrow + .hrow{border-top:1px solid #f2f4fa;}
+  .hrow .date{display:flex; align-items:baseline; gap:6px;}
+  .hrow .date b{font-weight:650; font-variant-numeric:tabular-nums;}
+  .hrow .date em{font-style:normal; font-size:11px; color:var(--sub);}
+  .cell{display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums;}
+  .cell .yes{color:var(--green); font-weight:750;}
+  .cell .yes.t{color:var(--blue);}
+  .cell em{font-style:normal; font-size:12px; color:#42527a; font-weight:600;}
+  .cell .no{color:#b6bfd2;}
+  .hrow .bal{text-align:right; font-weight:650; font-variant-numeric:tabular-nums;}
+  .hrow.today{background:linear-gradient(90deg,rgba(47,92,240,.05),rgba(47,92,240,0)); border-radius:10px; margin:0 -8px; padding-left:10px; padding-right:10px;}
+  .empty{padding:22px 0; text-align:center; color:var(--sub); font-size:13px;}
+
+  .banner{margin:2px 2px 14px; padding:10px 14px; border-radius:14px; background:var(--orange-bg); color:#94560f; font-size:12.5px; line-height:1.5;}
+
+  footer{text-align:center; color:#8a96b0; font-size:11.5px; line-height:1.9; margin-top:20px;}
+  footer b{font-weight:600; color:#5d6b8a;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <h1>WorkBuddy 积分总览</h1>
+        <p id="topDate">正在读取…</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="refreshBtn" aria-label="立即刷新" title="立即刷新">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+    </button>
+  </header>
+
+  <section class="hero">
+    <span class="hero-glow"></span><span class="hero-glow b"></span>
+    <div class="hero-top">
+      <span class="hero-label">总积分余额</span>
+      <span class="live"><i></i>自动同步</span>
+    </div>
+    <div class="balance"><span class="num" id="balance">—</span><span class="unit">分</span></div>
+    <div class="hero-row">
+      <div class="hero-stat"><b id="todayGain">+0</b><span>今日已领积分</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><b id="streak">— 天</b><span>连续签到</span></div>
+    </div>
+  </section>
+
+  <div class="section-title">今日任务 <small id="todayTasks">— / 2 已完成</small></div>
+
+  <section class="card task" id="checkinCard">
+    <div class="task-head">
+      <div class="task-icon amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><path d="M9 15l2.2 2.2L15.5 13"/></svg>
+      </div>
+      <div class="task-title">
+        <h2>每日签到</h2>
+        <p>每天自动签到 · 09:17 执行</p>
+      </div>
+      <span class="pill idle" id="checkinPill">读取中</span>
+    </div>
+    <div class="task-body" style="margin-top:12px">
+      <div class="kv"><span>每日签到奖励</span><b id="checkinCredit">—</b></div>
+      <div class="kv"><span>连续签到</span><b id="checkinStreak">—</b></div>
+      <div class="kv"><span>数据更新时间</span><b id="checkinTime">—</b></div>
+    </div>
+  </section>
+
+  <section class="card task" id="travelCard">
+    <div class="task-head">
+      <div class="task-icon violet">
+        <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.3" cy="10.2" rx="2.1" ry="2.8" transform="rotate(-22 6.3 10.2)"/><ellipse cx="10" cy="5.9" rx="2.1" ry="2.9" transform="rotate(-8 10 5.9)"/><ellipse cx="14.4" cy="6.1" rx="2.1" ry="2.9" transform="rotate(8 14.4 6.1)"/><ellipse cx="18" cy="10.6" rx="2.1" ry="2.8" transform="rotate(22 18 10.6)"/><path d="M12 12.1c-2.9 0-5.7 2.5-5.7 5 0 1.7 1.4 2.7 3.1 2.7 1.1 0 1.8-.5 2.6-.5s1.5.5 2.6.5c1.7 0 3.1-1 3.1-2.7 0-2.5-2.8-5-5.7-5z"/></svg>
+      </div>
+      <div class="task-title">
+        <h2>猫猫旅行</h2>
+        <p>出门 1–4 小时，回港领 5–10 分</p>
+      </div>
+      <span class="pill idle" id="travelPill">读取中</span>
+    </div>
+
+    <div class="steps" id="travelSteps">
+      <div class="step" data-step="depart"><i></i><span>派出</span></div>
+      <div class="step-line" id="line1"></div>
+      <div class="step" data-step="travel"><i></i><span>旅行中</span></div>
+      <div class="step-line" id="line2"></div>
+      <div class="step" data-step="claim"><i></i><span>回港领奖</span></div>
+    </div>
+    <div class="task-note" id="travelNote">正在读取猫猫状态…</div>
+
+    <div class="task-body">
+      <div class="kv"><span>今日已领</span><b id="travelClaimed">—</b></div>
+      <div class="kv"><span>今日目的地</span><b id="travelLocation">—</b></div>
+      <div class="kv"><span>数据更新时间</span><b id="travelTime">—</b></div>
+    </div>
+  </section>
+
+  <div class="section-title">最近 7 天 <small>每日领取记录</small></div>
+  <section class="card history">
+    <div class="hrow head"><span>日期</span><span>签到</span><span>猫猫旅行</span><span style="text-align:right">积分</span></div>
+    <div id="historyList"><div class="empty">加载中…</div></div>
+  </section>
+
+  <div class="banner hidden" id="banner"></div>
+
+  <footer>
+    <p>数据由 GitHub Actions 自动更新，无需手动确认</p>
+    <p>最后同步 <b id="updatedAt">—</b> · <span id="countdown">60</span> 秒后自动刷新</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var REFRESH_SEC = 60;
+  var TZ = 'Asia/Shanghai';
+  var state = null;
+  var countdown = REFRESH_SEC;
+  var shownBalance = null;
+
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function parseDate(v){
+    if(!v) return null;
+    if(typeof v === 'number'){ return new Date(v > 1e12 ? v : v * 1000); }
+    var d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtHM(v){
+    var d = parseDate(v);
+    if(!d) return '—';
+    try{
+      var p = new Intl.DateTimeFormat('zh-CN',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);
+      var hh='', mm='';
+      p.forEach(function(x){ if(x.type==='hour') hh=x.value; if(x.type==='minute') mm=x.value; });
+      return pad(parseInt(hh,10)) + ':' + pad(parseInt(mm,10));
+    }catch(e){
+      return pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+  }
+  function fmtMD(iso){
+    if(!iso) return '—';
+    var parts = iso.split('-');
+    return parts.length === 3 ? parts[1] + '-' + parts[2] : iso;
+  }
+  function weekdayOf(iso){
+    var d = parseDate(iso + 'T00:00:00+08:00');
+    if(!d) return '';
+    try{
+      return new Intl.DateTimeFormat('zh-CN',{timeZone:TZ,weekday:'short'}).format(d).replace('周','');
+    }catch(e){ return ''; }
+  }
+  function todayLabel(dateIso){
+    var d = parseDate((dateIso || '') + 'T00:00:00+08:00');
+    if(!d) return '正在读取…';
+    try{
+      return new Intl.DateTimeFormat('zh-CN',{timeZone:TZ,month:'long',day:'numeric',weekday:'long'}).format(d);
+    }catch(e){ return dateIso || ''; }
+  }
+  function fmtNum(n){
+    if(n === null || n === undefined || isNaN(n)) return '—';
+    return Number(n).toLocaleString('zh-CN');
+  }
+
+  function animateBalance(target){
+    var el = $('balance');
+    var to = Number(target);
+    if(target === null || target === undefined || isNaN(to)){ el.textContent = '—'; return; }
+    var from = (shownBalance === null ? to : shownBalance);
+    shownBalance = to;
+    if(from === to){ el.textContent = fmtNum(to); return; }
+    var start = null, dur = 650;
+    function tick(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtNum(Math.round(from + (to - from) * eased));
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function setPill(el, text, cls){ el.textContent = text; el.className = 'pill ' + cls; }
+
+  function render(s){
+    state = s;
+    var chk = s.checkin || {};
+    var trv = s.travel || {};
+    var errs = s.sync_errors || [];
+
+    $('topDate').textContent = todayLabel(s.date);
+
+    // 总积分
+    animateBalance(s.balance);
+
+    // 今日已领 & 连签
+    var todayGain = 0;
+    if(chk.done) todayGain += Number(chk.credit || 0);
+    todayGain += Number(trv.claimed_credit || 0);
+    $('todayGain').textContent = '+' + fmtNum(todayGain);
+    $('streak').textContent = (chk.streak_days ? chk.streak_days : '—') + ' 天';
+
+    // 签到卡
+    var chkErr = errs.indexOf('checkin_status_unavailable') >= 0;
+    if(chkErr && !chk.done){ setPill($('checkinPill'), '同步异常', 'err'); }
+    else if(chk.done){ setPill($('checkinPill'), '已完成', 'ok'); }
+    else { setPill($('checkinPill'), '待执行', 'idle'); }
+    $('checkinCredit').textContent = '+' + fmtNum(chk.credit || 100) + ' 分/天';
+    $('checkinStreak').textContent = (chk.streak_days ? chk.streak_days : '—') + ' 天';
+    $('checkinTime').textContent = fmtHM(chk.updated_at);
+
+    // 猫猫旅行卡
+    var st = trv.state || '';
+    var claimed = Number(trv.claimed_credit || 0);
+    var travelDone = !!trv.done || claimed > 0;
+    var steps = document.querySelectorAll('#travelSteps .step');
+    var stepState = { depart:'', travel:'', claim:'' };
+    var note = '', noteCls = 'task-note', pillText = '读取中', pillCls = 'idle';
+    var trvErr = errs.indexOf('travel_status_unavailable') >= 0;
+
+    if(st === 'traveling'){
+      stepState.depart = 'done'; stepState.travel = 'active';
+      pillText = '旅行中'; pillCls = 'info';
+      note = '猫猫正在去「' + (trv.location || '目的地') + '」的路上' + (trv.arrive_at ? '，预计 ' + fmtHM(trv.arrive_at) + ' 回港' : '') + '，到站后会自动领取奖励。';
+    } else if(st === 'arrived'){
+      stepState.depart = 'done'; stepState.travel = 'done'; stepState.claim = 'active';
+      pillText = '已到站·待领取'; pillCls = 'warn';
+      note = '猫猫已经回港，下一次定时任务会自动领取奖励积分。';
+      noteCls = 'task-note warn';
+    } else if(st === 'idle' && (trv.daily_limit_reached || travelDone)){
+      stepState.depart = 'done'; stepState.travel = 'done'; stepState.claim = 'done';
+      pillText = '已完成'; pillCls = 'ok';
+      note = '今日已派出猫猫并领取奖励' + (claimed > 0 ? '（+' + claimed + ' 分）' : '') + '，明天自动继续。';
+      noteCls = 'task-note ok';
+    } else if(st === 'idle'){
+      stepState.depart = 'active';
+      pillText = '待派出'; pillCls = 'idle';
+      note = '今日尚未派出，定时任务会自动派猫猫出门（00:07 / 04:07 / 08:07 / 12:07 / 16:07 / 20:07）。';
+    } else if(trvErr){
+      pillText = '同步异常'; pillCls = 'err';
+      note = '暂时读不到猫猫旅行状态，稍后会自动重试。';
+      noteCls = 'task-note warn';
+    } else {
+      pillText = '等待同步'; pillCls = 'idle';
+      note = '首次数据同步中，稍等片刻…';
+    }
+
+    steps.forEach(function(el){
+      var k = el.getAttribute('data-step');
+      el.className = 'step' + (stepState[k] ? ' ' + stepState[k] : '');
+    });
+    $('line1').className = 'step-line' + (stepState.travel === 'done' || stepState.travel === 'active' ? ' done' : '');
+    $('line2').className = 'step-line' + (stepState.claim === 'done' || stepState.claim === 'active' ? ' done' : '');
+
+    setPill($('travelPill'), pillText, pillCls);
+    var noteEl = $('travelNote');
+    noteEl.className = noteCls;
+    noteEl.textContent = note;
+
+    $('travelClaimed').textContent = claimed > 0 ? '+' + fmtNum(claimed) + ' 分' : (travelDone ? '已领取' : '—');
+    $('travelLocation').textContent = trv.location || '—';
+    $('travelTime').textContent = fmtHM(trv.updated_at);
+
+    // 今日完成数
+    var doneCount = (chk.done ? 1 : 0) + (travelDone ? 1 : 0);
+    $('todayTasks').textContent = doneCount + ' / 2 已完成';
+
+    // 历史
+    renderHistory(s.history || [], s.date);
+
+    // 底部
+    $('updatedAt').textContent = fmtHM(s.updated_at);
+
+    // 同步异常提示
+    var banner = $('banner');
+    if(errs.length){
+      var msgs = [];
+      if(errs.indexOf('checkin_status_unavailable') >= 0) msgs.push('签到状态');
+      if(errs.indexOf('travel_status_unavailable') >= 0) msgs.push('猫猫旅行状态');
+      banner.textContent = '提示：本次未能读取' + msgs.join('、') + '，页面显示的是上一次同步的数据，稍后会自动重试。';
+      banner.classList.remove('hidden');
+    } else {
+      banner.classList.add('hidden');
+    }
+  }
+
+  function renderHistory(list, today){
+    var box = $('historyList');
+    var rows = list.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); }).slice(0, 7);
+    if(!rows.length){ box.innerHTML = '<div class="empty">暂无记录</div>'; return; }
+    var html = '';
+    rows.forEach(function(h){
+      var isToday = h.date === today;
+      var chkCell = h.checkin
+        ? '<span class="cell"><span class="yes">✓</span>' + (h.checkin_credit ? '<em>+' + h.checkin_credit + '</em>' : '') + '</span>'
+        : '<span class="cell"><span class="no">—</span></span>';
+      var trvCell = h.travel_done
+        ? '<span class="cell"><span class="yes t">✓</span>' + (h.travel_credit ? '<em>+' + h.travel_credit + '</em>' : '') + '</span>'
+        : '<span class="cell"><span class="no">—</span></span>';
+      html += '<div class="hrow' + (isToday ? ' today' : '') + '">'
+        + '<span class="date"><b>' + fmtMD(h.date) + '</b><em>' + (isToday ? '今天' : weekdayOf(h.date)) + '</em></span>'
+        + chkCell + trvCell
+        + '<span class="bal">' + (h.balance !== undefined && h.balance !== null ? fmtNum(h.balance) : '—') + '</span>'
+        + '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function setBanner(text){
+    var b = $('banner');
+    if(!text){ b.classList.add('hidden'); return; }
+    b.textContent = text;
+    b.classList.remove('hidden');
+  }
+
+  function load(manual){
+    if(manual){
+      $('refreshBtn').classList.add('spin');
+    }
+    fetch('status.json?_=' + Date.now(), {cache:'no-store'})
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(j){
+        render(j);
+        if(j && (j.sync_errors || []).length === 0) setBanner('');
+      })
+      .catch(function(){
+        setBanner(state
+          ? '暂时读不到最新数据，正在自动重试（当前显示的是上次读取到的内容）。'
+          : '暂时读不到数据（status.json 尚未生成或网络异常），稍后会自动重试。');
+        if(!state){
+          $('historyList').innerHTML = '<div class="empty">暂无记录</div>';
+        }
+      })
+      .then(function(){
+        countdown = REFRESH_SEC;
+        $('refreshBtn').classList.remove('spin');
+      });
+  }
+
+  $('refreshBtn').addEventListener('click', function(){ load(true); });
+
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden){ load(false); }
+  });
+
+  setInterval(function(){
+    countdown--;
+    if(countdown <= 0){ countdown = REFRESH_SEC; load(false); }
+    $('countdown').textContent = countdown;
+  }, 1000);
+
+  load(false);
+})();
+</script>
+</body>
+</html>
