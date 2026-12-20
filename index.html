@@ -359,7 +359,7 @@
     } else if(st === 'idle'){
       stepState.depart = 'active';
       pillText = '待派出'; pillCls = 'idle';
-      note = '今日尚未派出，定时任务会自动派猫猫出门（00:07 / 04:07 / 08:07 / 12:07 / 16:07 / 20:07）。';
+      note = '今日尚未派出，定时任务会自动派猫猫出门（0 点后每小时巡检，白天每 4 小时一次）。';
     } else if(trvErr){
       pillText = '同步异常'; pillCls = 'err';
       note = '暂时读不到猫猫旅行状态，稍后会自动重试。';
