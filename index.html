@@ -67,7 +67,7 @@
   .live i{width:6px; height:6px; border-radius:50%; background:#7dffb8; box-shadow:0 0 0 0 rgba(125,255,184,.8); animation:ping 1.8s infinite;}
   @keyframes ping{0%{box-shadow:0 0 0 0 rgba(125,255,184,.7)} 70%{box-shadow:0 0 0 7px rgba(125,255,184,0)} 100%{box-shadow:0 0 0 0 rgba(125,255,184,0)}}
   .balance{position:relative; display:flex; align-items:baseline; gap:8px; margin:10px 0 14px;}
-  .balance .num{font-size:58px; font-weight:800; letter-spacing:-1.5px; line-height:1.05; font-variant-numeric:tabular-nums; text-shadow:0 4px 16px rgba(10,25,90,.18);}
+  .balance .num{font-size:clamp(42px, 13.5vw, 56px); font-weight:800; letter-spacing:-1.5px; line-height:1.05; font-variant-numeric:tabular-nums; text-shadow:0 4px 16px rgba(10,25,90,.18); white-space:nowrap;}
   .balance .unit{font-size:16px; opacity:.9;}
   .hero-row{position:relative; display:flex; align-items:stretch; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.18);
     border-radius:18px; padding:12px 6px; backdrop-filter:blur(6px);}
@@ -75,6 +75,7 @@
   .hero-stat b{display:block; font-size:21px; font-weight:750; font-variant-numeric:tabular-nums;}
   .hero-stat span{font-size:11.5px; opacity:.82;}
   .hero-divider{width:1px; background:rgba(255,255,255,.22); margin:4px 0;}
+  .hero-detail{position:relative; margin-top:10px; font-size:11.5px; line-height:1.5; opacity:.86; word-break:break-word;}
 
   /* 区块标题 */
   .section-title{display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:650; margin:0 4px 10px; color:#33415f;}
@@ -211,6 +212,7 @@
       <div class="hero-divider"></div>
       <div class="hero-stat"><b id="streak">— 天</b><span>连续签到</span></div>
     </div>
+    <div class="hero-detail" id="balanceDetail"></div>
   </section>
 
   <div class="section-title">今日任务 <small id="todayTasks">— / 2 已完成</small></div>
@@ -354,7 +356,9 @@
   }
   function fmtNum(n){
     if(n === null || n === undefined || isNaN(n)) return '—';
-    return Number(n).toLocaleString('zh-CN');
+    var num = Number(n);
+    var frac = Math.abs(num - Math.round(num)) < 1e-9 ? 0 : 2;
+    return num.toLocaleString('zh-CN', {maximumFractionDigits: frac, minimumFractionDigits: frac});
   }
   function todayBJ(){
     try{
@@ -374,7 +378,7 @@
       if(!start) start = ts;
       var p = Math.min(1, (ts - start) / dur);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmtNum(Math.round(from + (to - from) * eased));
+      el.textContent = fmtNum(Math.round((from + (to - from) * eased) * 100) / 100);
       if(p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -392,6 +396,12 @@
 
     // 总积分
     animateBalance(s.balance);
+    var bd = $('balanceDetail');
+    var parts = [];
+    if(s.balance_package){ parts.push(s.balance_package); }
+    (s.balance_groups || []).forEach(function(g){ if(g && g.name){ parts.push(g.name + ' ' + fmtNum(g.remain)); } });
+    bd.textContent = parts.join(' · ');
+    bd.style.display = parts.length ? '' : 'none';
 
     // 今日已领 & 连签
     var todayGain = 0;
@@ -474,6 +484,7 @@
     // 同步异常 / 数据过期提示
     var banner = $('banner');
     var msgs = [];
+    if(errs.indexOf('balance_unavailable') >= 0) msgs.push('积分余额');
     if(errs.indexOf('checkin_status_unavailable') >= 0) msgs.push('签到状态');
     if(errs.indexOf('travel_status_unavailable') >= 0) msgs.push('猫猫旅行状态');
     var bannerText = '';
