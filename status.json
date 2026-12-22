@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "version": "1.0.0",
-  "updated_at": "2026-12-22T08:59:40+08:00",
-  "updated_by": "travel",
+  "updated_at": "2026-12-22T09:06:26+08:00",
+  "updated_by": "checkin",
   "date": "2026-12-22",
   "balance": 2738.11,
   "balance_groups": [
@@ -16,14 +16,14 @@
     }
   ],
   "balance_package": "体验版",
-  "balance_updated_at": "2026-12-22T08:59:40+08:00",
+  "balance_updated_at": "2026-12-22T09:06:26+08:00",
   "checkin": {
     "date": "2026-12-22",
     "done": true,
     "credit": 100,
     "streak_days": 3,
     "next_streak_day": 0,
-    "updated_at": "2026-12-22T08:59:40+08:00"
+    "updated_at": "2026-12-22T09:06:26+08:00"
   },
   "travel": {
     "date": "2026-12-22",
@@ -35,7 +35,7 @@
     "arrive_at": 0,
     "reward_credit": 0,
     "duration_hours": 0,
-    "updated_at": "2026-12-22T08:59:40+08:00"
+    "updated_at": "2026-12-22T09:06:26+08:00"
   },
   "history": [
     {
