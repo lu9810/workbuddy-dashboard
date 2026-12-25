@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "version": "1.0.0",
-  "updated_at": "2026-12-25T20:52:58+08:00",
+  "updated_at": "2026-12-26T00:10:08+08:00",
   "updated_by": "travel",
-  "date": "2026-12-25",
-  "balance": 3063.11,
+  "date": "2026-12-26",
+  "balance": 3163.11,
   "balance_groups": [
     {
       "name": "套餐基础积分",
@@ -12,32 +12,40 @@
     },
     {
       "name": "平台奖励积分",
-      "remain": 2563.11
+      "remain": 2663.11
     }
   ],
   "balance_package": "体验版",
-  "balance_updated_at": "2026-12-25T20:52:58+08:00",
+  "balance_updated_at": "2026-12-26T00:10:08+08:00",
   "checkin": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "done": true,
     "credit": 100,
-    "streak_days": 6,
+    "streak_days": 7,
     "next_streak_day": 0,
-    "updated_at": "2026-12-25T20:52:58+08:00"
+    "updated_at": "2026-12-26T00:10:08+08:00"
   },
   "travel": {
-    "date": "2026-12-25",
-    "state": "idle",
+    "date": "2026-12-26",
+    "state": "traveling",
     "daily_limit_reached": true,
-    "done": true,
-    "claimed_credit": 9,
-    "location": "",
-    "arrive_at": 0,
-    "reward_credit": 0,
-    "duration_hours": 0,
-    "updated_at": "2026-12-25T20:52:58+08:00"
+    "done": false,
+    "claimed_credit": 0,
+    "location": "健身房",
+    "arrive_at": 1798222208,
+    "reward_credit": 8,
+    "duration_hours": 2,
+    "updated_at": "2026-12-26T00:10:08+08:00"
   },
   "history": [
+    {
+      "date": "2026-12-26",
+      "checkin": true,
+      "checkin_credit": 100,
+      "travel_done": false,
+      "travel_credit": 0,
+      "balance": 3163.11
+    },
     {
       "date": "2026-12-25",
       "checkin": true,
