@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "version": "1.0.0",
-  "updated_at": "2026-12-29T04:43:04+08:00",
+  "updated_at": "2026-12-29T09:48:36+08:00",
   "updated_by": "travel",
   "date": "2026-12-29",
-  "balance": 3253.0,
+  "balance": 3248.0,
   "balance_groups": [
     {
       "name": "套餐基础积分",
@@ -12,18 +12,18 @@
     },
     {
       "name": "平台奖励积分",
-      "remain": 2753.0
+      "remain": 2748.0
     }
   ],
   "balance_package": "体验版",
-  "balance_updated_at": "2026-12-29T04:43:04+08:00",
+  "balance_updated_at": "2026-12-29T09:48:36+08:00",
   "checkin": {
     "date": "2026-12-29",
     "done": true,
     "credit": 100,
     "streak_days": 10,
     "next_streak_day": 0,
-    "updated_at": "2026-12-29T04:43:04+08:00"
+    "updated_at": "2026-12-29T09:48:36+08:00"
   },
   "travel": {
     "date": "2026-12-29",
@@ -35,7 +35,7 @@
     "arrive_at": 0,
     "reward_credit": 0,
     "duration_hours": 0,
-    "updated_at": "2026-12-29T04:43:04+08:00"
+    "updated_at": "2026-12-29T09:48:36+08:00"
   },
   "history": [
     {
@@ -44,7 +44,7 @@
       "checkin_credit": 100,
       "travel_done": true,
       "travel_credit": 8,
-      "balance": 3253.0
+      "balance": 3248.0
     },
     {
       "date": "2026-12-28",
