@@ -1,9 +1,9 @@
 {
   "schema": 2,
   "version": "1.0.0",
-  "updated_at": "2026-12-31T20:54:29+08:00",
+  "updated_at": "2027-01-01T00:49:17+08:00",
   "updated_by": "travel",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "balance": 3449.0,
   "balance_groups": [
     {
@@ -16,28 +16,36 @@
     }
   ],
   "balance_package": "体验版",
-  "balance_updated_at": "2026-12-31T20:54:29+08:00",
+  "balance_updated_at": "2027-01-01T00:49:17+08:00",
   "checkin": {
-    "date": "2026-12-31",
-    "done": true,
+    "date": "2027-01-01",
+    "done": false,
     "credit": 100,
-    "streak_days": 12,
+    "streak_days": 0,
     "next_streak_day": 0,
-    "updated_at": "2026-12-31T20:54:29+08:00"
+    "updated_at": "2027-01-01T00:49:17+08:00"
   },
   "travel": {
-    "date": "2026-12-31",
-    "state": "idle",
+    "date": "2027-01-01",
+    "state": "traveling",
     "daily_limit_reached": true,
-    "done": true,
-    "claimed_credit": 7,
-    "location": "",
-    "arrive_at": 0,
-    "reward_credit": 0,
-    "duration_hours": 0,
-    "updated_at": "2026-12-31T20:54:29+08:00"
+    "done": false,
+    "claimed_credit": 0,
+    "location": "健身房",
+    "arrive_at": 1798746556,
+    "reward_credit": 9,
+    "duration_hours": 3,
+    "updated_at": "2027-01-01T00:49:17+08:00"
   },
   "history": [
+    {
+      "date": "2027-01-01",
+      "checkin": false,
+      "checkin_credit": 0,
+      "travel_done": false,
+      "travel_credit": 0,
+      "balance": 3449.0
+    },
     {
       "date": "2026-12-31",
       "checkin": true,
